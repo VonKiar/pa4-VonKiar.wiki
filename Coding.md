@@ -1,0 +1,74 @@
+Code should be easy to read and understand.
+Some common guides are:
+
+* Use descriptive variable names
+* Introduce an explanatory variable to replace complex inline expression
+* Simply expressions
+
+Here is an example:
+```java
+public XYChart.Series<String, Number> draw(String[] boxValue, 
+        TextField field1, TextField field2, TextField field3) {
+        
+    Reader reader = new Reader("tracker/csv/confirmed.csv");
+    String region = "";
+    if (boxValue.length > 1) region = boxValue[1].strip();
+    String[] temp = reader.getData(boxValue[0].strip(), region);
+    XYChart.Series<String, Number> series = new XYChart.Series<>();
+    for(int i = 4; i<temp.length; i++) {
+        series.getData().add(new XYChart.Data<>(reader.getHeader()[i], Integer.parseInt(temp[i])));
+        field1.setText(temp[i]);
+    }
+    series.setName("Infected Cases");
+    return series;
+}
+```
+
+This code is hard to understand.  It would be easier if the names were more descriptive.
+The reader has to study Reader.getData and Reader.getHeader to figure it out.
+
+Refactor 1: Use descriptive variable names
+```
+public XYChart.Series<String, Number> draw(String[] inputValues, 
+        TextField field1, TextField field2, TextField field3)        
+    Reader reader = new Reader("tracker/csv/confirmed.csv");
+    String country = inputValues[0].strip();
+    String region =  inputValues.length>1 ? inputValues[1].strip() : "";
+    String[] data = reader.getData(country, region);
+```
+Now the reader can see you are reading some data for a courngy and region.
+
+Refactor 2: Introduce Explanatory Variable
+
+```java
+    XYChart.Series<String, Number> series = new XYChart.Series<>();
+    String[] headers = reader.getHeader();
+    for(int i = 4; i<temp.length; i++) {
+        series.getData().add(new XYChart.Data<>(headers[i], Integer.parseInt(data[i])));
+        field1.setText(data[i]);
+    }
+```
+and apply again:  what is `series.getData()`?  It is being **redundantly** called inside a loop.
+
+```java
+   ObservableList<XYChart.Data<String,Number>> datalist = series.getData();
+   for(int i = 4; i<temp.length; i++) {
+        datalist.add(new XYChart.Data<>(headers[i], Integer.parseInt(data[i])));
+        field1.setText(data[i]);  // LOGIC ERROR?
+    }
+```
+After all that, it looks like a logic error: each time through the loop you call `field1.setText()`,
+replacing the previous value.
+
+Refactor 3: Replace the for Loop
+
+The `for` loop is adding 1 element to the observable list of x,y values to plot.
+A much more effective way would be set all the X-values at once (using array),
+and set all the Y-values at once (using another array).
+
+To do this, you need to revise the "model" for data used in the application,
+so that the arrays contain only data.  Then you can use:
+```java
+datalist.add( new XYChart.Data(x_axis_data, y_axis_data) )
+```
+to set the entire data series in one command. (No "for" loop.)
