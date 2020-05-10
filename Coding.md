@@ -48,7 +48,7 @@ Refactor 2: Introduce Explanatory Variable
         field1.setText(data[i]);
     }
 ```
-and apply again:  what is `series.getData()`?  It is being **redundantly** called inside a loop.
+Apply "Introduce Explanatory Variable" again:  what is `series.getData()`?  It is being **redundantly** called inside a loop.  Assign it to a variable instead of redundant calls.
 
 ```java
    ObservableList<XYChart.Data<String,Number>> datalist = series.getData();
@@ -62,8 +62,8 @@ replacing the previous value.
 
 Refactor 3: Replace the for Loop
 
-The `for` loop is adding 1 element to the observable list of x,y values to plot.
-A much more effective way would be set all the X-values at once (using array),
+The `for` loop is adding 1 element at a time to the observable list of x,y values to plot.
+A much more efficent way would be set **all** the X-values at once (using arrays),
 and set all the Y-values at once (using another array).
 
 To do this, you need to revise the "model" for data used in the application,
