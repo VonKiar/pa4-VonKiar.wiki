@@ -42,9 +42,9 @@ Refactor 2: Introduce Explanatory Variable
 
 ```java
     XYChart.Series<String, Number> series = new XYChart.Series<>();
-    String[] headers = reader.getHeader();
+    String[] dates = reader.getHeader(); // getHeader() is actually return observation dates (x-axis)
     for(int i = 4; i<temp.length; i++) {
-        series.getData().add(new XYChart.Data<>(headers[i], Integer.parseInt(data[i])));
+        series.getData().add(new XYChart.Data<>(dates[i], Integer.parseInt(data[i])));
         field1.setText(data[i]);
     }
 ```
@@ -53,7 +53,7 @@ and apply again:  what is `series.getData()`?  It is being **redundantly** calle
 ```java
    ObservableList<XYChart.Data<String,Number>> datalist = series.getData();
    for(int i = 4; i<temp.length; i++) {
-        datalist.add(new XYChart.Data<>(headers[i], Integer.parseInt(data[i])));
+        datalist.add(new XYChart.Data<>(dates[i], Integer.parseInt(data[i])));
         field1.setText(data[i]);  // LOGIC ERROR?
     }
 ```
@@ -72,3 +72,8 @@ so that the arrays contain only data.  Then you can use:
 datalist.add( new XYChart.Data(x_axis_data, y_axis_data) )
 ```
 to set the entire data series in one command. (No "for" loop.)
+
+
+Refactor 4: Eliminate unnecessary parameters
+
+`field2` and `field3` are never used in this method.
