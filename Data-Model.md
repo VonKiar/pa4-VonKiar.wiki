@@ -1,3 +1,12 @@
+### A "Model" for Covid Data
+
+Applications are often viewed has having "layers" or "components".  
+One components is the **model** which contains classes the represent real things or concepts
+from your application.  This component contains data and logic related the the problem domain.
+
+It is separate from the classes for the UI and does not depend on the UI or any of its parts,
+including the controller.
+
 ## Conceptual Model
 
 The Covid-19 data consists of many **data sets**, such as total confirmed cases, deaths, and recovered cases.
@@ -6,7 +15,7 @@ Each **data set** contains many **data series**: one data series for each Countr
 
 Each **data set** also contains a date series, which contains dates of observations in each **data series**.  This data series (dates) serves as the x-axis values in charts.
 
-There are also synthetic **data sets** you can create from existing data sets.  In particular, the daily number of new cases can be computed as differences in the "confirmed cases" data set.
+There may also be synthetic **data sets** you can create from existing data sets.  In particular, the daily number of new cases can be created as differences in the "confirmed cases" data set.
 You could also create a synthetic data set of *smoothed* data, by applying a moving average to an existing data set.
 
 ### Separate the Model from the Controller
@@ -16,7 +25,6 @@ or converting data from one form to another.  The model does that.
 
 The Model contains a representation of "concepts" in the application (like a dataset)
 plus classes needed to implement it (like a Reader).
-
 
 ### Model for a Data Series
 
