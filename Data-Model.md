@@ -6,7 +6,7 @@ Each **data set** contains many **data series**: one data series for each Countr
 
 Each **data set** also contains a date series, which contains dates of observations in each **data series**.  This data series (dates) serves as the x-axis values in charts.
 
-There are also synthetic **data sets** created from existing data sets.  In particular, the daily number of new cases can be computed as differences in the "confirmed cases" dataset.
+There are also synthetic **data sets** you can create from existing data sets.  In particular, the daily number of new cases can be computed as differences in the "confirmed cases" data set.
 You could also create a synthetic data set of *smoothed* data, by applying a moving average to an existing data set.
 
 ### Separate the Model from the Controller
@@ -88,6 +88,17 @@ DataSet dataset = factory.getDataSet("confirmed");
 // get Series for one country
 DataSeries series = dataset.getDataSeries("Thailand");
 ```
+
+### Model for Dates
+
+Each data set contains a series for the observation **dates**.
+You can model these as "Categories", which can be any value, but that discards
+some information -- the dates are actually sequential with a known interval
+(1 day unless there is missing data).
+
+Your choice how to stores dates (x-axis values) may effect how you draw things in JavaFX.
+If dates are treated as strings (categories) it will be different than treating
+them as numbers (offset from a starting date).
 
 ### Refine the Model
 
