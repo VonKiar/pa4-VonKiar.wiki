@@ -1,7 +1,7 @@
 ## A "Model" for Covid Data
 
 Applications are often viewed has having "layers" or "components".  
-One components is the **model** that contains classes that represent real things or concepts
+One component is the **model** that contains classes that represent real things or concepts
 in your application.  This component contains data and logic related the the problem domain.
 
 The model is separate from the classes for the UI and does not depend on the UI or any of its parts,
