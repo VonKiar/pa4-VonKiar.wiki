@@ -1,13 +1,13 @@
-### A "Model" for Covid Data
+## A "Model" for Covid Data
 
 Applications are often viewed has having "layers" or "components".  
-One components is the **model** which contains classes the represent real things or concepts
-from your application.  This component contains data and logic related the the problem domain.
+One components is the **model** that contains classes that represent real things or concepts
+in your application.  This component contains data and logic related the the problem domain.
 
-It is separate from the classes for the UI and does not depend on the UI or any of its parts,
+The model is separate from the classes for the UI and does not depend on the UI or any of its parts,
 including the controller.
 
-## Conceptual Model
+### Conceptual Model
 
 The Covid-19 data consists of many **data sets**, such as total confirmed cases, deaths, and recovered cases.
 
